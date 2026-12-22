@@ -1,0 +1,11 @@
+{
+  "name": "solicitacao-amostras-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demonstração fictícia de um sistema interno de solicitação de amostras com controle de estoque",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx serve ."
+  }
+}
