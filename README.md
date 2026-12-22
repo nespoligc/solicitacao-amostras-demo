@@ -1,6 +1,6 @@
 # Solicitação de amostras e controle de estoque
 
-Estudo de caso de um sistema interno que desenvolvi na Start Química, com uma demonstração que você pode usar no navegador.
+Estudo de caso de um sistema interno que desenvolvi no meu estágio na Start Química (junho de 2026 – atual), fabricante de produtos de limpeza de Uberlândia (MG) com mais de 2.500 produtos no portfólio. Inclui uma demonstração que você pode usar no navegador.
 
 **[Abrir a demonstração](https://nespoligc.github.io/solicitacao-amostras-demo/)** · [Read in English](README.en.md)
 
@@ -10,11 +10,11 @@ Estudo de caso de um sistema interno que desenvolvi na Start Química, com uma d
 
 ## O problema
 
-Técnicos de campo pediam amostras, peças e materiais por WhatsApp. O estoque da sala ficava em uma planilha manual, e o andamento de cada pedido dependia de perguntar no grupo. Não havia um histórico fácil de consultar para saber quem já tinha pedido o quê.
+Os técnicos pediam amostras e peças pelo WhatsApp, com o nome dos itens e sem o código. A equipe montava o pedido no sistema, mandava para o grupo em que os diretores aprovavam ou recusavam e avisava o técnico. Depois disso, ele não tinha mais como saber da situação. O estoque da sala ficava em uma planilha manual.
 
 ## A solução
 
-Um site que funciona no celular do técnico e no computador da equipe:
+Um site para mais de 40 técnicos, a diretoria e a equipe. Comecei em 30/11/2026, e ele está no ar desde 18/12/2026:
 
 1. **O técnico pede** e vê quantas unidades existem na sala.
 2. **A diretoria aprova ou recusa**, consultando o histórico de quem pediu.
@@ -24,10 +24,21 @@ Um site que funciona no celular do técnico e no computador da equipe:
 | --- | --- |
 | ![Lista de itens com o saldo da sala e o resumo do pedido](docs/novo-pedido.png) | ![Pedidos aguardando aprovação, com aviso de item repetido](docs/aprovacao.png) |
 
+## O que mudou para cada pessoa
+
+| Quem | Antes | Com o site |
+| --- | --- | --- |
+| Técnico | Mandava os itens por WhatsApp e não sabia mais do pedido | Procura pelo nome, vê o que há na sala e acompanha cada etapa |
+| Diretoria | Aprovava em um grupo de mensagens | Vê o pedido, o orçamento e as diferenças entre os dois |
+| Equipe | Procurava os códigos e controlava o estoque em planilha | Recebe os itens com código, separados por tipo de envio, e o estoque se atualiza |
+
 ## O que eu fiz
 
 - O site de solicitações: telas, banco de dados, perfis de acesso, aprovação, estoque e histórico.
 - O painel que reúne os sites internos da equipe e pode ser instalado no celular como aplicativo.
+- A busca em 480 produtos e 156 peças, que aceita abreviação, sinônimo e erro de digitação.
+- A leitura do PDF do orçamento, que compara os itens com o pedido.
+- O adiantamento de viagem, com sugestão da ordem das cidades e do gasto com combustível.
 - O levantamento do que era necessário, em reuniões com a diretoria, a supervisão e a equipe de envio.
 - Um script em Python que publica as alterações na versão de teste.
 
@@ -40,7 +51,8 @@ Meu colega Luis criou a automação local que complementa o sistema e os outros 
 | Parte | Tecnologia |
 | --- | --- |
 | Interface | HTML, CSS e JavaScript |
-| Hospedagem | Cloudflare Pages |
+| Servidor | Cloudflare Pages Functions |
+| Integrações | APIs de mapa (openrouteservice) e de e-mail (Resend) |
 | Banco de dados | Cloudflare D1 (SQL) |
 | Versões | GitHub, com uma branch de teste e outra de produção |
 | Publicação | Script em Python |
@@ -69,6 +81,8 @@ js/dados.js           dados fictícios
 test/regras.test.js   testes das regras
 ```
 
+A busca avançada, a leitura de PDF e o adiantamento de viagem existem só no sistema real.
+
 Para rodar (Node.js 20 ou mais recente):
 
 ```bash
@@ -78,5 +92,5 @@ npm test    # roda os testes
 
 ## Autor
 
-Gabriel Nespoli, estudante de programação em Uberlândia (MG), em busca de estágio full stack.
+Gabriel Nespoli, estudante de Ciência da Computação na Faculdade Anhanguera de Uberlândia (agosto de 2024 – meio de 2028, previsto).
 [github.com/nespoligc](https://github.com/nespoligc)
